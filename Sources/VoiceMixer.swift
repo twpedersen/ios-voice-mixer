@@ -95,7 +95,7 @@ struct ContentView: View {
             }.navigationTitle("Voice Mixer")
                 .onReceive(NotificationCenter.default.publisher(for: AVAudioSession.interruptionNotification)) { notification in
                     if let raw = notification.userInfo?[AVAudioSessionInterruptionTypeKey] as? UInt,
-                       raw == AVAudioSessionInterruptionType.began.rawValue { probe.stop() }
+                       AVAudioSession.InterruptionType(rawValue: raw) == .began { probe.stop() }
                 }
         }
     }
